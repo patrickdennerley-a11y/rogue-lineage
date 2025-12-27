@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F̴̡̧̛̺̱̹̺̩̺̖͉̝̙̮̖̪͊̾̆̏͘͝O̸̢̧̨̨̞̱̫̭͉̲̟̯̰͍̲̙̭̙͐̌̈́̌̀̈́͊͗̀̚͜R̷̢̧̨̨̛̛̰̝̖̦͖̯̗͔̪̖̝̦̄̃̈́̈́̀͘B̴̡̨̛̛̛̛̛͚̖̱̖̻̬͙̤̪̤̩̊͒̾̀͌̄̿̊̀̓̍͊̀̈́̋̂̆͘̚I̷̢̢̧̧̧̛̛̛̫̖̤̤̙̣̘̤͖̫̙̲̭̖͖̍̋̈̉̍̏͋̈́̈̈́̚͜͝Ḑ̴̨̧̡̨̨̛̼̣̜͉̝̺̺̘̤̣̗̭͖̰̝̈́̑̈́̑̔́̈́̌̉̑̒̀͛͑͂̓̿͘͠ͅͅD̸̨̧̨̨̡̛̘̮̜̱̱̱̱̼̤̪̬̞̪͕̱̈̎̊͛͛̇̍̀̈́̈́̑̎̓̍͘̕͝Ę̸̡̨̡̛̛̛̘̘̖̖̠̫̜̤̞̖̞͈̹̋̾̏͌̍̀̀̂͋̉̀̂͂̅̊̕̚͜͝ͅN̸̨̨̧̢̢̨̨̛̟̙̫̹̘̗̞̮̜͎͕̟͇̟̱̒́̑̎̉̈̈́̋͂̍̓͋͘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Corrupted scanline background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 0, 0, 0.03) 0px,
+                    rgba(0, 0, 0, 0.3) 1px,
+                    transparent 2px,
+                    transparent 4px
+                );
+            pointer-events: none;
+            z-index: 1000;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+
+        /* Screen flash effect */
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.3);
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0;
+            animation: flash 0.1s ease-out;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Vitruvian Man container */
+        #vitruvian-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            filter: contrast(1.2) brightness(0.8);
+            animation: vitruvian-glitch 3s infinite;
+        }
+
+        @keyframes vitruvian-glitch {
+            0%, 90%, 100% {
+                filter: contrast(1.2) brightness(0.8);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            91% {
+                filter: contrast(3) brightness(0.3) hue-rotate(90deg);
+                transform: translate(-48%, -50%) scale(1.02);
+            }
+            93% {
+                filter: contrast(1) brightness(1.5) hue-rotate(-90deg);
+                transform: translate(-52%, -50%) scale(0.98);
+            }
+            95% {
+                filter: contrast(2) brightness(0.5);
+                transform: translate(-50%, -48%) scale(1.01);
+            }
+        }
+
+        #vitruvian-man {
+            width: 500px;
+            height: 500px;
+            opacity: 0.15;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.3));
+        }
+
+        /* Cryptic text styling */
+        .forbidden-text {
+            position: fixed;
+            color: #ff0000;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow:
+                0 0 5px #ff0000,
+                0 0 10px #ff0000,
+                0 0 15px #ff0000,
+                2px 2px 0 #000,
+                -2px -2px 0 #000;
+            white-space: nowrap;
+            z-index: 500;
+            animation: text-spawn 4s linear forwards;
+            letter-spacing: 2px;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes text-spawn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1.5) rotate(15deg);
+            }
+            20% {
+                transform: scale(0.8) rotate(-10deg);
+            }
+            30% {
+                transform: scale(1.2) rotate(5deg);
+            }
+            40% {
+                transform: scale(0.9) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(8deg);
+            }
+            60% {
+                transform: scale(1) rotate(0deg);
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3) rotate(45deg);
+            }
+        }
+
+        /* Glitch effect for text */
+        .glitch {
+            animation: glitch-anim 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                clip-path: inset(40% 0 61% 0);
+                transform: translate(0);
+            }
+            20% {
+                clip-path: inset(92% 0 1% 0);
+                transform: translate(-5px, 5px);
+            }
+            40% {
+                clip-path: inset(43% 0 1% 0);
+                transform: translate(5px, -5px);
+            }
+            60% {
+                clip-path: inset(25% 0 58% 0);
+                transform: translate(-5px, 0);
+            }
+            80% {
+                clip-path: inset(54% 0 7% 0);
+                transform: translate(5px, 5px);
+            }
+            100% {
+                clip-path: inset(58% 0 43% 0);
+                transform: translate(0);
+            }
+        }
+
+        /* Title */
+        #title {
+            position: fixed;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 48px;
+            color: #ff0000;
+            text-align: center;
+            z-index: 100;
+            text-shadow:
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 30px #ff0000;
+            animation: title-glitch 5s infinite;
+            letter-spacing: 8px;
+            font-weight: bold;
+        }
+
+        @keyframes title-glitch {
+            0%, 94%, 96%, 98%, 100% {
+                text-shadow:
+                    0 0 10px #ff0000,
+                    0 0 20px #ff0000,
+                    0 0 30px #ff0000;
+                transform: translateX(-50%);
+            }
+            95% {
+                text-shadow:
+                    -5px 0 10px #00ff00,
+                    5px 0 20px #0000ff,
+                    0 0 30px #ff0000;
+                transform: translateX(-48%);
+            }
+            97% {
+                text-shadow:
+                    5px 0 10px #00ff00,
+                    -5px 0 20px #0000ff,
+                    0 0 30px #ff0000;
+                transform: translateX(-52%);
+            }
+            99% {
+                text-shadow:
+                    0 5px 10px #00ff00,
+                    0 -5px 20px #0000ff,
+                    0 0 30px #ff0000;
+                transform: translateX(-50%) translateY(5px);
+            }
+        }
+
+        /* Vignette effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* Noise overlay */
+        #noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 997;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
+            animation: noise-anim 0.2s infinite;
+        }
+
+        @keyframes noise-anim {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-5%, 5%); }
+            40% { transform: translate(5%, -5%); }
+            60% { transform: translate(-5%, -5%); }
+            80% { transform: translate(5%, 5%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Corruption artifacts */
+        .artifact {
+            position: fixed;
+            background: rgba(255, 0, 0, 0.2);
+            z-index: 996;
+            pointer-events: none;
+            animation: artifact-anim 2s ease-in-out forwards;
+        }
+
+        @keyframes artifact-anim {
+            0% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100vw);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="noise"></div>
+    <div id="title">F͎O͎R͎B͎I͎D͎D͎E͎N͎ ͎K͎N͎O͎W͎L͎E͎D͎G͎E͎</div>
+
+    <div id="vitruvian-container">
+        <svg id="vitruvian-man" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+            <!-- Circle -->
+            <circle cx="250" cy="250" r="200" fill="none" stroke="#ff0000" stroke-width="2" opacity="0.3"/>
+            <!-- Square -->
+            <rect x="50" y="150" width="400" height="300" fill="none" stroke="#ff0000" stroke-width="2" opacity="0.3"/>
+            <!-- Body -->
+            <line x1="250" y1="150" x2="250" y2="350" stroke="#ff0000" stroke-width="3"/>
+            <!-- Head -->
+            <circle cx="250" cy="140" r="30" fill="none" stroke="#ff0000" stroke-width="3"/>
+            <!-- Arms (extended) -->
+            <line x1="250" y1="180" x2="150" y2="120" stroke="#ff0000" stroke-width="2"/>
+            <line x1="250" y1="180" x2="350" y2="120" stroke="#ff0000" stroke-width="2"/>
+            <!-- Arms (lowered) -->
+            <line x1="250" y1="180" x2="180" y2="220" stroke="#ff0000" stroke-width="2" opacity="0.5"/>
+            <line x1="250" y1="180" x2="320" y2="220" stroke="#ff0000" stroke-width="2" opacity="0.5"/>
+            <!-- Legs (spread) -->
+            <line x1="250" y1="350" x2="180" y2="450" stroke="#ff0000" stroke-width="2"/>
+            <line x1="250" y1="350" x2="320" y2="450" stroke="#ff0000" stroke-width="2"/>
+            <!-- Legs (together) -->
+            <line x1="250" y1="350" x2="230" y2="450" stroke="#ff0000" stroke-width="2" opacity="0.5"/>
+            <line x1="250" y1="350" x2="270" y2="450" stroke="#ff0000" stroke-width="2" opacity="0.5"/>
+        </svg>
+    </div>
+
+    <script>
+        // Ancient forbidden texts and cryptograms
+        const forbiddenTexts = [
+            "⛧ ᛏᚺᛖ ᛁᚾᛋᚨᚾᛁᛏᛁ ᛟᚠ ᛏᚺᛖ ᛖᛚᛞᛖᚱ ᚷᛟᛞᛋ ⛧",
+            "♰ IN TENEBRIS LUX MORITUR ♰",
+            "⸸ 𝕿𝖍𝖊 𝖊𝖞𝖊𝖘 𝖙𝖍𝖆𝖙 𝖜𝖆𝖙𝖈𝖍 𝖋𝖗𝖔𝖒 𝖇𝖊𝖞𝖔𝖓𝖉 ⸸",
+            "☠ ᚦᛖ ᚡᛟᛁᛞ ᚹᚺᛁᛋᛈᛖᚱᛋ ☠",
+            "𖤐 T̴̢̛̹̦̖̮̮̭̮̙͎̖̖̜̠̻̟̱̺̊̅̏̄̑̊͗̾̈́̅̋͘͝H̷̨̧̢̡̧̛̙̹̟̞̰̦̱̫̮̜̭̻̰̺̹̙̝̻͎̗̍̈́̾̏̓̄̈́̾̀̏̓̑͂̏̏̾͘̕͜Ḙ̴̡̧̨̢̛̛̛̛̦̱̹̰̱̖̰̗̖͕̫̱̱̤̱̙̗̜̰̐̇̇̏̈́̉̈́̑͑̓̓̍̐͌͛̈́̅͜͝͠ͅͅ ̷̡̡̨̢̨̛̛̛̛̟̰̺̱̦͎̻̬̰̪͍̮̖͈̭̘̫̦͕̪͖̮̌̉̆̆̏̓̈́̽̓̏͐̅̀̈̅̈́̈́̋̕͜͜͝͝F̸̡̡̡̛͔̰̱͎̫̖̬̖̼̪̬͙̰̳̦̱̠̠̭̘̼̠̗̔̏̾̾̈͆̒̉̂̓̏̀̔̾̾̈́̃̎̚̕͝͝ͅO̵̡̡̡̡̨̢̧̢̧̨̡̡̨̰̩̻̞̣̹͎͎̥͔̪̱̖͚͎̮͌̋̐̅̒͒̀̅̄̽͒̀̿̄̋̂̕͘͘͜͝͠R̶̨̨̛̬̻̖͖͎̰̜̱̰̭̙̦̩̫͚̰̪̰̖̻̈́̽̓̾̄̈͒̍̀̌̏̍̈̊̒̔̊̆͐́͗̈̚͘͘͝B̴̢̨̨̡̧̛̛̖̳̹̪̫̱͓̹̟̫̪̺̮̲̬̫̠͕̝̻͇̐̆͌̇̀͂̓̅̈́̿̄̐̌͂̐̋͌̋̈́̈́͘͝͝İ̴̧̨̡̢̧̢̛̛̞̜̜̺̟̪̫̟̙̙̰̝̙̪̱̰̙͙̥͖̼̥͌̑̏̾̿̑̌̄̑̆́́̽̽̋̊͘̕͘͠͝͝ͅḐ̴̨̨̨̛̙̮̫̰̭͈̟̗͓̘͙̹̣̲̺̙̰̟̱̱̯͚̃̆̈̎̊̒̓̈́̈́̊͆̋̈̑̐̚̚͜͝D̸̡̡̡̨̡̛̛̛̞͎̜͙̟̭̝͍̥͔͇̗̦͕̪̟̜̪̥̪̮̈͑̐̀̾̑́̾̍̒̿͋̉̈́̈́͂̌̀̃̐́̚̚͜͜͠Ę̸̨̧̧̨̧̛̛̰͙̜̙̖͉̟͖͕̹͓̥͖̜̟͍̖̳͎̹̗͕̓̔̀̓̔͂̈́̀͑̈́̀̉̍́͂̓̚͘͠͝N̷̡̨̧̨̧̛̛̰̼͓̙̭̘̹̗͙͚̭̻̞͔̪̰̺̻͕͍͓̮̐̀́̓̈́͛̊̿̄͌̉̅̅̂̆̒̎̂̊͐̚͝͝ ̷̧̨̧̨̡̛̛̮̪̗̜̖͓͖̻̟̪͖͔̗͇̝͓͔͇͎̖͈̦͆̎̆̎̎̎̔̍͌̒̌̄̓̀́͋̾̐̀̕͜͝͝͠͝O̵̢̢̡̨̢̧̥̲͍̪͕̦̰̮̙̻̱̻̥͉̖͍̼͚̘̲͕͈̾̈̃̎̈́̏̆̽̈́̊̇̌͌̇̆̿̀̈́̕͘͜͝͝N̷̡̨̢̛̛̙̬͉̰̥̪̤̺̫̰̲͔̝̭̺̙̬̖̖͇̻̞̩̈́͒̾̽́̒̿̄̃̈̈́́̀̽̋̋̇͘͘͠͠͠ͅȨ̷̧̡̧̧̛̛̛̤̞̜͇̤̝̮̪̪͍̫̗͍̳̯͍̯̟͕͖̙̤͕̺̐̏̀̍̃̾̅̈̉̐́̂̄̀̆̍̑͗̑͒̃͘̕͝S̶̨̢̢̡̛̛̛̛̖͕͙̦̹̦̟̦͓̣͚̪͔̟̰̟̤̯̹͍̜̹͇̼͊̈́̃̾̑̏̏͂̾̿̇͐̀̇̀̓̌͂̚͘͠ 𖤐",
+            "⛧ ΝΟΝ SERVIAM ⛧",
+            "☿ ᛁᚨ! ᛁᚨ! ᚲᛏᚺᚢᛚᚺᚢ ᚠᚺᛏᚨᚷᚾ! ☿",
+            "⸸ THE FLESH IS WEAK BUT THE VOID IS ETERNAL ⸸",
+            "☠ ᛈᚺ'ᚾᚷᛚᚢᛁ ᛗᚷᛚᚹ'ᚾᚨᚠᚺ ᚲᛏᚺᚢᛚᚺᚢ ☠",
+            "♰ SANGUIS NIHIL MANET ♰",
+            "𖤐 𝔗𝔥𝔢 𝔭𝔯𝔦𝔠𝔢 𝔬𝔣 𝔨𝔫𝔬𝔴𝔩𝔢𝔡𝔤𝔢 𝔦𝔰 𝔪𝔞𝔡𝔫𝔢𝔰𝔰 𖤐",
+            "⛧ ᚹᚺᚨᛏ ᛁᛋ ᛞᛖᚨᛞ ᛗᚨᛁ ᚾᛖᚡᛖᚱ ᛞᛁᛖ ⛧",
+            "☿ SOLVE ET COAGULA ☿",
+            "⸸ T̶̢̛̻̦̮͍̳̻̮̝̳̞̺̦̙̂̒͋̄̒̂̓̾̍̃̐͘̕͝Ḩ̵̡̛̛̖̪͕̼̩̫̺̻͚̙͕͎̜̺͕͚̱̰̟̜̐̄̈́̍͗̅̀̀͊̑̑̂̌̾͊̍̚̚̕͠Ę̸̧̡̧̛̻̯̪͖̤͖̰̲̰͙̰̦̩̜̲͎͙̯̠͇̝̙̝͙̀͂̎̔̎̈̓̆̈́̿̎̉͊̑͊́̚̚͠ ̵̨̢̢̡̛̛̘͎͓̙͙͉̫͖͉̪̟̳̜͔̣̫̥̦̰̙͙͉̗̀̄̈͒̎̋̿̈̏̀͗͛̄̾̔̈́̀͋̿̎̕͠͝͝V̸̨̧̧̨̡̢̡̜̠̫̰̱̹͇̥͓̜̳̝̺̝̫̺̭̳̲̉͂̾̔̈́̿͊̅́̈̃̍̑̑̈́̍̿̀̈́̂̕͘͜͝͠Ơ̵̧̧̢̡̡̢̛̼̻̼̘͚̦͉̪̯̼͈̫̦̺̝̺̹̮͍̠̗͂͋͛̈̓̎̀͑͐͋̉̐͑̎̏̅̿͛͒͆̐̎̈́̒̚͝ͅI̶̡̨̢̧̛̛̛̠̺̝̞̥̯̙̼͖̖̦̰̳̯̻̺͖̬͙̙͕͈̝̎̂̈́́̋̃̔̈̎̅̌̌̐̂̈́̀͗̔͛̍̓̈́̕̚D̸̡̨̧̛̛̛̰̰̘͚̹͚͔̳̟͈̖̦̪̹̘̣͚̜̟̮̬̻͔͐͂̆̅̿̌̅̑̋́̔͋̃̾̍̈̃͗͌̇͘̚͠͝ ̸̢̨̡̨̢̛̙̻̪̪̟̘͙̞͔͍̬̫͇̟̫̦̯̞̗̞̞̀̊̒̋̓̌̀̐̒́́̇̇͐̋̐͜͠͝͝S̶̨̢̡̧̛̛̛̛̩̹̲̦̟̮̱͇͎͎̭̠̫̺̙̤̝̱̬̜̲̼̰̈́̽͗̀̀̎̾̉̐̾̀̓͗̏̽́̓̏́̋̌̊͛̐͜͜C̸̨̧̨̨̧̨̛̙̜̙̬̪̯̮̪̮̬͇̯̝̱̘͓̘͓̙̝̜̍̀̋͒̏̄͌̎̐̅͋̅̑̀͗̇̈́̓̉͛̀̒̌̀̾̚͜͜͜Ŗ̴̡̧̨̛̬̰͇̜͇̪̦̟̦̺̯̝̻̱̯͙̲̯̳̦̦̮̟̮̞̀͌͂̆̑̇͆̓̈̍̉͗̀͆̏̀̉̑̐̌̕̕͝Ȩ̷̨̡̨̛̛̗̠̜̟̙̗̞̬̞̙̭̪̲̠̙̯̰̟͍̬̯͓̮͇̗́̾̈́̐̌̂̀̏̓̏̄̿̅̆͋̀̔͒̆̾̀̚̚͜͝͝Ą̵̢̧̨̡̝̭̝̤̖̟͙̙͕̣̦̳̹̺͈̜̹͎̟̟̫̖̬̖̺̀͋̐͗̋̈̍̓̒́̿́͂͗̆̕͝͝͝͝M̶̨̧̛̛̤̻̟͖͓͎̦̱͍̝͖̭͚̣͔̰̘͍͉͕̤͇̥̘̦̄̉̓̆̔̿̇̿̋̊͗̋̀̃̈̈͂̇̋̄͘͜͜͝͝ͅS̶̨̡̢̡̛̛̛̜̝͙͎̦͓̘̫̟̭͇̠̤̤͓̳̦͉̬̙̭̫̣̓̾̈́̒͒͗̐̈́̆̈́̾̈̋̆̊͂͐͑̌̈̕͘͘͝ͅ ⸸",
+            "☠ ᛖᛏᛖᚱᚾᚨᛚ ᛚᛁᛖᛋ ᚹᚨᛁᛏᛁᚾᚷ ☠",
+            "⛧ IN CHAOS VERITAS ⛧",
+            "𖤐 𝕿𝖍𝖊 𝖘𝖎𝖌𝖎𝖑𝖘 𝖔𝖋 𝖙𝖍𝖊 𝖋𝖆𝖑𝖑𝖊𝖓 𖤐",
+            "♰ MORS VINCIT OMNIA ♰",
+            "☿ ᛏᚺᛖ ᚷᚨᛏᛖᛋ ᚨᚱᛖ ᛟᛈᛖᚾ ☿",
+            "⸸ Y̶̢̡̢̧̛̛̗̘̦̥̼͔̭̟̼̖͚̮̱̙̲͉̰͎̱͙̝̜̪̲̙̿̀̉̋̆̂̿̊́̏͂̓̍̄̃̋̀̀̄̚͘͜͝͝͠O̷̧̡̨̧̢̹̠̝̳̩̪̙͍̹͍̹̼̤̬̻̳̞̜̖̟̙͔̮͗̉̅̒̓̑̽͑̂̓̊͛̍̍͗́̍͒̀̾̚͜͝Ų̸̢̧̧̢̢̛̛̛͔̹͕͇̪̪͍̙̰̜̤͕͓̝̥̹͕̺̟̳͚̓̌̽̊̑̇̏̆̿̾̈́̊́̉͐͑̐̈́̓̈́̇̕͜͝͝ͅͅ ̸̨̧̢̡̡̮̪̘͔͖͙̬̘͎͙̲̼̣͍̻̭̜̮͖͕̦̗͖̑̌̔̔̂̓̓̒̉͂̆̿̎̀̈́͐̏̌̐̕͜͝͝͝C̸̨̡̢̨̢̛̛͕̹̮̲̦̲̜̳̗͍̖͕̜̺͔̺̹̦̼̤̜̻̰̈̈́̄̽̉͆͐̈́̈́́̌̃̽̓̂́̓̅̽̎͑͘̚͜͜͝Ą̵̨̨̧̨̨̨̧̛̛̫̹̝̜̲̣̥̭̩̮̮̝̣͖̥͚̱͎͍̳͇̗̜̀̓̐̀̔̉̋̀̈́͛̽̈́͋̿̽̓͒́́͋̿̚͠Ņ̶̧̢̨̛̜͉̪͚̱͕̯̹̦̭̦̰̙̪͎͎̺̮͕̮̰̙̯̱͖̉̉͒̏̀̏̆̈́̈́́̾̌̀͐͒̽̒̈́̄̊̚̕̚͜͝͝ͅN̸̨̨̡̢̧̛̛̲̭̘̯̯͍̻̯̠̖̼̙̙̥̗̯̩͖̲̟̲̖̳͉̽̅̄̌̓̋͋̎̅̐͌̊̾̎̀̉̊̚͜͝͝Ơ̷̧̧̢̡̛̛̠̜͎̮̬̟̦̝͓̜̤̪͚̩͖͚̳̱͇̟̣̙̙̦̈̐̈́͌̀̀͂̄̀̽̈̾̅̈́̃̐̋̍͋̆̂̏͘̚͜͝ͅT̴̢̡̨̢̡̧̡̛̙̮̝̮͚͖͉̙̬̺͚̪̞̥͈̮̺̦̻̙̱͚̀͆̄̃̎̿̂͑̈́̿̿͂̏̄̌͘͘͠͝ ̴̧̧̨̧̨̡̧̛̛̱̩̞̣̩͓͉̙̲̫̙̺̗̲̞̺̺̹̩̖̝̠̈̾̈́̾̀͒͒̅́͐͌̅̿̍́̾̽̋̊̎̄̍͠͝͝U̵̢̢̙̱̘̱̝̟̹̫̜͔̦̫̜̤̲̗̰͍͖̝͙̞͖̿͋̏͊̀́̈́̿̈́͗̍̃̓̈́̔͗̈́̾̑̀̏̑͛̚̚̚͝ͅN̴̛̛̺̙̫̪̺̮̹̙̱͎̮̟͈̖͖̖͍̼̤̲͖̩̱̣̲̻̳̝̔̀̎̌̏͋̋̏̾̿̊̉͊̐͌̂͛͊̇̌͊͂̚͜͝͠K̸̨̡̨̛̛̘̘̭̻̮͙̠͔̗̹̖͎̹̙̺̘̦̼͖̬̹͈̞̪̩̒͌̾̑̐͆̀̈͋̓͋̔̇́̉̎̎̉́̊̈́̕͘͜͝͠͝N̷̢̧̢̢̛̛̹̻̦̪̱̪̖̝͎̯̞̜͈̰̪̻̦̰̞̝̮͈̙͈̿̏̓̂̽̔̈̊̊̂̆̿̏̾͊̿̀̈́̒̂̑̽͘̚͠͠ͅͅǪ̶̧̧̨̧̨̧̛̛̛̯̦̖̘̝͈͓̜̝̻̬̪̞̫̘̤͎͔̯̘̣̝͑̆̉̎̍̿̀̿̀͛́̓̍̈́́͌͑͂̒̓̀̕̕͜͠͝W̴̨̧̧̧̢̛̛̰̰͙̼̹̘̺̯̙̱̝̖͕̝̘̬̩̰̮̘̲̠͈̅̓͗̏̊̊̑̀͐̈́̓̂̆̀̇́̽̆̓̓̇̾͐͂͘͜͜͝͝ ̸̧̢̢̧̢̛̛̛̳̺̻̰̯̥̪̝̫̱̭̖̫͔̣͓̮̱̪̙̞̺̤̏̈̏͗̅̾̐̿̈́̾̋̂͗̈́̾̓͊͗̚͜͝͝T̶̢̡̧̧̛̛͓̫̦͎̺̟̬̙̩̺͉̥̤̳̭̞̫͙̤̣̺̦̜̠͒̀̽͆̋̐̐́̓̔̌̒̿́̊̿̅̃͑̾͗̈̔̍̈̕͘Ḩ̷̨̢̨̢̡̛̛̰̟̰̘̹̗̲̻̮̦̭̜͓̜͚̭̻̹̬̺̘̱͎̼̽̿̅̔͗̾͆̂̏̈́̔̊̈́̏̐̀̊̿̊̀̂̕̚͜͝͠͝Ë̷̡̨̡̨̡̨̡̢̗͔̹͇̫͖̩͖͖̹̻͎͖̹̭̲̳̠̖́̍̄͐̄̐̽̈͌̊̀̏̏̐̆̓͊͋̓̋̀͑͑͗̇̎͝͠ͅͅ ̴̨̨̢̪̟̝̗͎͙̯͕̖͚̬̫̼̙̹̹̥̤̫̜̖̗̝͚̖̍́̃̎̓̇̀͐͊̍̀̾̾͊̋͆̓͘̚͜͝͠P̵̡̛̛̛̛̫̟͕̪̟̻̻̜̝̮̖̜̱̻̪̫̰̹̺͎̹͍̹̈́̐̈́̌̃̉̓̈́̆̐͌̊͑̃̓̎̀́̈̈́̌́̕̚̚͜͜͝Ŗ̷̡̢̨̨̡̛̛̛͚̻̯̬̫̩̰̤͕̻̠̻͚̖̞͙̥͉̭̗̖͍̬̖̬̎̏͊̐͋̅͒̂́̒̒̍̉̾̅̏̓̀̒͐̚͘͜͜͠͝͠I̸̧̨̡̧̛̲͓͚̱̦̙̰̞̰͖̪̝̝̞̙̫̠̩̠̫̬̫̠͕̓̀̀͋̃̀̃̿͂̇̔͐͐͛̾̏̃̏̀̄̍̀̍̃̒̇͜͜͜͠C̵̡̡̧̡̛̛̛̛̖̭̳̺̪͎͓̙̙̻̠̲̦̺̮̱̙̫̙̟̭̣͖̓̓̏̄̍̾̐̒̽̋̍̈̂͂̿̾̚͜͠͝͝͝Ę̸̧̡̡̧̛̖̮̮͚̺̜̭͍͙̲̳̤̩̺̠͚̜̝̯̭̱̳͎̗̙͋͂̏̀̎̅̌̐̈́̀͆̈̀͛̇̀͒̄̿̓̉́̋͛̕̕̚͜͜͝ ⸸",
+            "☠ ᛁᛏ ᚹᚨᛏᚲᚺᛖᛋ ᚠᚱᛟᛗ ᛏᚺᛖ ᛞᚨᚱᚴ ☠",
+            "⛧ OCULUS DOMINI VIDET OMNIA ⛧",
+            "𖤐 𝔅𝔢𝔥𝔬𝔩𝔡 𝔱𝔥𝔢 𝔞𝔟𝔶𝔰𝔰 𝔞𝔫𝔡 𝔦𝔱 𝔟𝔢𝔥𝔬𝔩𝔡𝔰 𝔶𝔬𝔲 𖤐",
+            "♰ EX TENEBRIS AD LUCEM NUNQUAM ♰"
+        ];
+
+        // Function to create flash effect
+        function createFlash() {
+            const flash = document.createElement('div');
+            flash.className = 'flash';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 100);
+        }
+
+        // Function to create corruption artifact
+        function createArtifact() {
+            const artifact = document.createElement('div');
+            artifact.className = 'artifact';
+            artifact.style.top = Math.random() * 100 + '%';
+            artifact.style.left = '-20px';
+            artifact.style.width = Math.random() * 300 + 100 + 'px';
+            artifact.style.height = Math.random() * 10 + 2 + 'px';
+            document.body.appendChild(artifact);
+            setTimeout(() => artifact.remove(), 2000);
+        }
+
+        // Function to spawn forbidden text
+        function spawnForbiddenText() {
+            const text = document.createElement('div');
+            text.className = 'forbidden-text';
+
+            // Randomly apply glitch effect
+            if (Math.random() > 0.6) {
+                text.classList.add('glitch');
+            }
+
+            // Random position
+            text.style.left = Math.random() * 80 + 10 + '%';
+            text.style.top = Math.random() * 80 + 10 + '%';
+
+            // Random rotation
+            text.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+            // Random size variation
+            const fontSize = Math.random() * 10 + 12;
+            text.style.fontSize = fontSize + 'px';
+
+            // Random forbidden text
+            text.textContent = forbiddenTexts[Math.floor(Math.random() * forbiddenTexts.length)];
+
+            document.body.appendChild(text);
+
+            // Remove after animation
+            setTimeout(() => text.remove(), 4000);
+        }
+
+        // Aggressive spawning intervals
+        setInterval(() => {
+            spawnForbiddenText();
+
+            // Sometimes spawn multiple at once for chaos
+            if (Math.random() > 0.7) {
+                setTimeout(() => spawnForbiddenText(), 100);
+                setTimeout(() => spawnForbiddenText(), 200);
+            }
+        }, 800);
+
+        // Random flashes
+        setInterval(() => {
+            if (Math.random() > 0.85) {
+                createFlash();
+            }
+        }, 1000);
+
+        // Corruption artifacts
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createArtifact();
+            }
+        }, 1500);
+
+        // Intense burst mode - occasionally spawn many texts at once
+        setInterval(() => {
+            const burstCount = Math.floor(Math.random() * 5) + 3;
+            for (let i = 0; i < burstCount; i++) {
+                setTimeout(() => {
+                    spawnForbiddenText();
+                    createFlash();
+                }, i * 50);
+            }
+        }, 8000);
+
+        // Random screen shake effect
+        function shakeScreen() {
+            const body = document.body;
+            body.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
+            setTimeout(() => {
+                body.style.transform = 'translate(0, 0)';
+            }, 50);
+        }
+
+        setInterval(() => {
+            if (Math.random() > 0.9) {
+                shakeScreen();
+            }
+        }, 2000);
+
+        // Initial burst on load
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => spawnForbiddenText(), i * 100);
+            }
+            createFlash();
+        });
+
+        // Click interaction - spawn text at cursor
+        document.addEventListener('click', (e) => {
+            const text = document.createElement('div');
+            text.className = 'forbidden-text glitch';
+            text.style.left = e.clientX + 'px';
+            text.style.top = e.clientY + 'px';
+            text.style.fontSize = '20px';
+            text.textContent = forbiddenTexts[Math.floor(Math.random() * forbiddenTexts.length)];
+            document.body.appendChild(text);
+            createFlash();
+            shakeScreen();
+            setTimeout(() => text.remove(), 4000);
+        });
+    </script>
+</body>
+</html>
